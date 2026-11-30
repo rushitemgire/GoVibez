@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoVibez — Explore the World with Ease</title>
+  <meta name="description" content="GoVibez — book amazing travel packages, destinations and hotels at the best prices." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="gv-navbar container" aria-label="Main navigation">
+    <div class="gv-navbar-inner">
+      <a class="gv-brand" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        GoVibez
+      </a>
+
+      <button class="gv-menu-btn" id="gvMenuBtn" type="button" aria-expanded="false" aria-controls="gvNavMenu" aria-label="Toggle navigation menu">
+        <span class="gv-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="gv-menu-btn-text">Menu</span>
+      </button>
+
+      <div class="gv-nav-menu" id="gvNavMenu">
+        <a class="gv-nav-link active" href="index.html">Home</a>
+        <a class="gv-nav-link" href="destinations.html">Destinations</a>
+        <a class="gv-nav-link" href="packages.html">Packages</a>
+        <a class="gv-nav-link" href="booking.html">Bookings</a>
+        <a class="gv-nav-link" href="contact.html">Contact</a>
+        <a class="gv-nav-link" href="about.html">About</a>
+        <a class="gv-btn gv-btn-primary gv-menu-cta" href="signin.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header class="container">
+    <div class="gv-hero">
+      <div class="gv-hero-bg"></div>
+      <div class="gv-hero-content container">
+        <span class="gv-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Trusted by 50,000+ travellers
+        </span>
+        <h1>Find your next<br /><span class="text-gradient">adventure</span> with GoVibez</h1>
+        <p>Handpicked destinations, handpicked hotels and packages at prices that won't break the bank. Your dream trip is a few clicks away.</p>
+
+        <form class="gv-search-card" onsubmit="return false;">
+          <div class="gv-field">
+            <label for="sWhere">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Where to?
+            </label>
+            <input type="text" id="sWhere" placeholder="Search destinations" list="gvDestinations" />
+            <datalist id="gvDestinations">
+              <option value="Goa"></option>
+              <option value="Manali"></option>
+              <option value="Kerala"></option>
+              <option value="Jaipur"></option>
+              <option value="Kashmir"></option>
+              <option value="Agra"></option>
+            </datalist>
+          </div>
+
+          <div class="gv-field">
+            <label for="sCheckin">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              Check-in
+            </label>
+            <input type="date" id="sCheckin" />
+          </div>
+
+          <div class="gv-field">
+            <label for="sCheckout">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              Check-out
+            </label>
+            <input type="date" id="sCheckout" />
+          </div>
+
+          <div class="gv-field">
+            <label for="sGuests">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Guests
+            </label>
+            <select id="sGuests">
+              <option>1 Guest</option>
+              <option selected>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4+ Guests</option>
+            </select>
+          </div>
+
+          <button class="gv-btn gv-btn-primary gv-search-btn" type="submit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Search
+          </button>
+        </form>
+
+        <div class="gv-hero-stats">
+          <div class="gv-stat"><strong>120+</strong><span>Destinations</span></div>
+          <div class="gv-stat"><strong>4.9/5</strong><span>Traveller rating</span></div>
+          <div class="gv-stat"><strong>24/7</strong><span>Support</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Why choose us ===== -->
+  <section class="gv-section">
+    <div class="container">
+      <div class="text-center mb-5 gv-reveal">
+        <span class="gv-eyebrow">Why GoVibez</span>
+        <h2 class="gv-title">Everything you need for a perfect trip</h2>
+        <p class="gv-subtitle mx-auto">We handle the planning so you can focus on the memories.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card p-4">
+            <div class="gv-feature-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Easy Booking</h3>
+            <p class="text-muted mb-0">Book travel packages quickly with our simple, intuitive booking system.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card p-4">
+            <div class="gv-feature-icon violet">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Best Hotels</h3>
+            <p class="text-muted mb-0">We partner with top-rated hotels so you always get comfort at fair prices.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card p-4">
+            <div class="gv-feature-icon pink">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <h3 class="h5 fw-bold mb-2">24/7 Support</h3>
+            <p class="text-muted mb-0">Our travel support team is available round the clock for any help you need.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card p-4">
+            <div class="gv-feature-icon amber">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Best Prices</h3>
+            <p class="text-muted mb-0">Transparent pricing with no hidden fees — the price you see is what you pay.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card p-4">
+            <div class="gv-feature-icon teal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Safe & Secure</h3>
+            <p class="text-muted mb-0">Your payments and personal data are protected with industry-grade security.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card p-4">
+            <div class="gv-feature-icon rose">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Verified Reviews</h3>
+            <p class="text-muted mb-0">Read genuine reviews from real travellers before you book your trip.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Popular destinations ===== -->
+  <section class="gv-section gv-section-alt">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 gv-reveal">
+        <div>
+          <span class="gv-eyebrow">Trending now</span>
+          <h2 class="gv-title mb-0">Popular destinations</h2>
+        </div>
+        <a href="destinations.html" class="gv-btn gv-btn-ghost">
+          View all destinations
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card">
+            <div class="gv-card-img">
+              <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Taj Mahal, Agra" loading="lazy" />
+              <span class="gv-card-tag">Heritage</span>
+              <span class="gv-card-price">from ₹8,999</span>
+            </div>
+            <div class="gv-card-body">
+              <h3 class="gv-card-title">Agra</h3>
+              <div class="gv-card-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Uttar Pradesh, India
+              </div>
+              <p class="gv-card-text">Visit the Taj Mahal at sunrise and explore the rich Mughal history of the city.</p>
+              <div class="gv-card-footer">
+                <span class="gv-rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  4.8
+                </span>
+                <a href="destinations.html" class="gv-btn gv-btn-primary" style="padding:.45rem 1.1rem;">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card">
+            <div class="gv-card-img">
+              <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80" alt="Beaches of Goa" loading="lazy" />
+              <span class="gv-card-tag">Beach</span>
+              <span class="gv-card-price">from ₹14,999</span>
+            </div>
+            <div class="gv-card-body">
+              <h3 class="gv-card-title">Goa</h3>
+              <div class="gv-card-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Goa, India
+              </div>
+              <p class="gv-card-text">Golden beaches, vibrant nightlife and Portuguese-era forts — Goa has it all.</p>
+              <div class="gv-card-footer">
+                <span class="gv-rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  4.9
+                </span>
+                <a href="destinations.html" class="gv-btn gv-btn-primary" style="padding:.45rem 1.1rem;">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card">
+            <div class="gv-card-img">
+              <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80" alt="Hawa Mahal, Jaipur" loading="lazy" />
+              <span class="gv-card-tag">Heritage</span>
+              <span class="gv-card-price">from ₹11,499</span>
+            </div>
+            <div class="gv-card-body">
+              <h3 class="gv-card-title">Jaipur</h3>
+              <div class="gv-card-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Rajasthan, India
+              </div>
+              <p class="gv-card-text">The Pink City — forts, palaces and bustling bazaars around every corner.</p>
+              <div class="gv-card-footer">
+                <span class="gv-rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  4.7
+                </span>
+                <a href="destinations.html" class="gv-btn gv-btn-primary" style="padding:.45rem 1.1rem;">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Featured packages ===== -->
+  <section class="gv-section">
+    <div class="container">
+      <div class="text-center mb-5 gv-reveal">
+        <span class="gv-eyebrow">Best sellers</span>
+        <h2 class="gv-title">Featured packages</h2>
+        <p class="gv-subtitle mx-auto">Curated trips loved by thousands of travellers.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card">
+            <div class="gv-card-img">
+              <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80" alt="Goa Beach Package" loading="lazy" />
+              <span class="gv-card-tag">Beach Vibes</span>
+              <span class="gv-card-price">₹15,000</span>
+            </div>
+            <div class="gv-card-body">
+              <h3 class="gv-card-title">Goa Beach Package</h3>
+              <div class="gv-card-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                5 Days / 4 Nights
+              </div>
+              <p class="gv-card-text">Beach stays, water sports, night markets and seafood tours included.</p>
+              <div class="gv-card-footer">
+                <span class="gv-rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  4.9 · 2.3k reviews
+                </span>
+                <button type="button" class="gv-btn gv-btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" data-package="Goa Beach Package">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card">
+            <div class="gv-card-img">
+              <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" alt="Manali Adventure Package" loading="lazy" />
+              <span class="gv-card-tag">Adventure</span>
+              <span class="gv-card-price">₹19,000</span>
+            </div>
+            <div class="gv-card-body">
+              <h3 class="gv-card-title">Manali Adventure Package</h3>
+              <div class="gv-card-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                7 Days / 5 Nights
+              </div>
+              <p class="gv-card-text">Trekking, paragliding, snow activities and cosy mountain stays.</p>
+              <div class="gv-card-footer">
+                <span class="gv-rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  4.8 · 1.8k reviews
+                </span>
+                <button type="button" class="gv-btn gv-btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" data-package="Manali Adventure Package">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 gv-reveal">
+          <div class="gv-card">
+            <div class="gv-card-img">
+              <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80" alt="Kerala Backwaters Package" loading="lazy" />
+              <span class="gv-card-tag">Nature</span>
+              <span class="gv-card-price">₹17,000</span>
+            </div>
+            <div class="gv-card-body">
+              <h3 class="gv-card-title">Kerala Backwaters Package</h3>
+              <div class="gv-card-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                6 Days / 5 Nights
+              </div>
+              <p class="gv-card-text">Houseboat stays, ayurveda sessions and scenic backwater cruises.</p>
+              <div class="gv-card-footer">
+                <span class="gv-rating">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  4.9 · 2.1k reviews
+                </span>
+                <button type="button" class="gv-btn gv-btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" data-package="Kerala Backwaters Package">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 gv-reveal">
+        <a href="packages.html" class="gv-btn gv-btn-ghost">
+          See all packages
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="gv-section pt-0">
+    <div class="container">
+      <div class="gv-cta gv-reveal">
+        <h2>Ready for your next getaway?</h2>
+        <p>Join thousands of happy travellers. Book today and save up to 30% on early-bird deals.</p>
+        <a href="packages.html" class="gv-btn gv-btn-primary">Explore Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="gv-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <a class="gv-brand" href="index.html" style="color:#fff;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            GoVibez
+          </a>
+          <p class="mt-3" style="color:#94a3b8; font-size:.92rem;">Your trusted travel companion for exploring the world's most beautiful destinations.</p>
+        </div>
+        <div class="col-md-2 col-6">
+          <h5>Explore</h5>
+          <a href="destinations.html">Destinations</a>
+          <a href="packages.html">Packages</a>
+          <a href="booking.html">Bookings</a>
+        </div>
+        <div class="col-md-2 col-6">
+          <h5>Company</h5>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="col-md-4">
+          <h5>Stay updated</h5>
+          <form class="d-flex gap-2" onsubmit="return false;">
+            <input type="email" class="form-control" placeholder="Your email address" required style="border-radius:999px; background:#1e293b; border-color:#334155; color:#fff;" />
+            <button class="gv-btn gv-btn-primary" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="gv-footer-bottom">
+        &copy; 2026 GoVibez Travel App &mdash; Designed with Bootstrap.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Booking modal ===== -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:1.25rem; border:none;">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="bookingModalLabel">Book Your Package</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted" id="bookingPackageName" style="font-size:.9rem;"></p>
+          <form onsubmit="return false;">
+            <div class="mb-3">
+              <label for="bkName" class="form-label fw-semibold">Full name</label>
+              <input type="text" class="form-control" id="bkName" placeholder="Roshan Patil" required />
+            </div>
+            <div class="mb-3">
+              <label for="bkEmail" class="form-label fw-semibold">Email address</label>
+              <input type="email" class="form-control" id="bkEmail" placeholder="name@example.com" required />
+              <div class="form-text">We'll never share your email with anyone else.</div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="bkDest" class="form-label fw-semibold">Destination</label>
+                <select class="form-select" id="bkDest" required>
+                  <option value="" selected disabled>Choose one…</option>
+                  <option>Manali</option>
+                  <option>Goa</option>
+                  <option>Kerala</option>
+                  <option>Jaipur</option>
+                  <option>Kashmir</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="bkDate" class="form-label fw-semibold">Travel date</label>
+                <input type="date" class="form-control" id="bkDate" required />
+              </div>
+            </div>
+            <button type="submit" class="gv-btn gv-btn-primary w-100">Confirm Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>
